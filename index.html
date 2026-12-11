@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 奧地利・捷克聖誕雙人旅行（V1.1 測試版）</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="聖誕旅行">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="claude:search" content="2026 年 12 月奧地利與捷克聖誕雙人旅行的互動行程網頁：維也納、薩爾茲堡、哈修塔特、庫倫洛夫（CK 小鎮）、布拉格。每日垂直時間軸、營業時間、付款與訂位狀態標示、Google Maps 連結、勾選進度與出發前確認清單。深森林綠、暖金與酒紅配色的聖誕旅遊雜誌風格。">
+<style>
+:root{--bg:#f6efe0;--card:#fffaf0;--ink:#1d2b24;--mut:#6b6a5c;--ln:#d9ccab;--g:#14382a;--gd:#c9a24b;--w:#7a1f2b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1d15;--card:#133025;--ink:#f3ead6;--mut:#b9b39c;--ln:#2d4a3c;--g:#0a281c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1d15;--card:#133025;--ink:#f3ead6;--mut:#b9b39c;--ln:#2d4a3c;--g:#0a281c;color-scheme:dark}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--g);z-index:20}
+h1,h2,h3,.dt{font-family:"Noto Serif TC","Songti TC",Georgia,serif;margin:0}
+a{color:var(--w)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:var(--gd)}}
+:root[data-theme=dark] a{color:var(--gd)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--g);display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;border-bottom:2px solid var(--gd)}
+nav a{flex:none;color:#f6efe0;border:1px solid #c9a24b99;border-radius:14px;padding:3px 10px;font-size:13px;line-height:1.25;text-decoration:none;text-align:center}
+nav a.on{background:var(--gd);color:#14382a;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:34px 18px 26px;text-align:center;color:#f6efe0;background:radial-gradient(circle at 15% 0,#2f7a5a66,transparent 55%),linear-gradient(160deg,#0f2f22,#14382a 55%,#4a1520);border:1px solid var(--gd)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fffc 1.5px,transparent 2px),radial-gradient(#fff7 1px,transparent 1.5px);background-size:61px 61px,37px 37px;background-position:0 0,15px 20px}
+.hero>*{position:relative;z-index:1}
+.kk{letter-spacing:.3em;font-size:11px;color:var(--gd)}
+.hero h1{font-size:28px;margin:8px 0;line-height:1.3}
+.hero p{margin:4px 0;color:#eadfc4;font-size:14px}
+.rt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:14px}
+.rt span{background:#00000044;border:1px solid #c9a24b88;border-radius:12px;padding:2px 10px;font-size:12px}
+.rt small{display:block;color:var(--gd);font-size:10px}
+.th{position:absolute!important;top:8px;right:8px;background:none;border:1px solid #c9a24b88;color:#f6efe0;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:2}
+h3{margin:18px 0 8px;font-size:17px;color:var(--w);border-bottom:1px solid var(--ln);padding-bottom:3px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h3{color:var(--gd)}}
+:root[data-theme=dark] h3{color:var(--gd)}
+.lg{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut);margin:10px 0}
+.gr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.dc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--gd);border-radius:12px;padding:10px 12px}
+.dc b{font-family:"Noto Serif TC",serif;font-size:18px;color:var(--w)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dc b{color:var(--gd)}}
+:root[data-theme=dark] .dc b{color:var(--gd)}
+.dc div{font-size:14px}
+.pg{height:5px;background:var(--ln);border-radius:3px;overflow:hidden;margin:6px 0 2px}
+.pg i{display:block;height:100%;background:var(--gd)}
+.dh{background:linear-gradient(160deg,#0f2f22,#14382a 60%,#4a1520);color:#f6efe0;border-radius:16px;padding:16px;margin-bottom:16px;border:1px solid var(--gd)}
+.dt{font-size:34px;color:var(--gd)}.dt small{font-size:15px;color:#eadfc4}
+.dh h2{font-size:20px;margin:2px 0 8px}
+.tg{display:inline-block;background:#00000044;border:1px solid #c9a24b88;border-radius:10px;padding:0 9px;font-size:12px;margin:0 4px 4px 0}
+.tl{list-style:none;margin:0;padding:0}
+.it{position:relative;display:flex;gap:10px;padding-bottom:12px}
+.it:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--ln)}
+.ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;z-index:1;box-shadow:0 0 0 3px var(--bg)}
+.bd{flex:1;min-width:0;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;font-size:14px}
+.r{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.r b{font-size:15px;overflow-wrap:anywhere}
+.tm{display:inline-block;margin-right:6px;font-size:12px;color:var(--gd);font-weight:700;border:1px solid var(--gd);border-radius:6px;padding:0 5px}
+.no{color:var(--mut);margin:2px 0 4px}
+.hr{font-size:13px;margin:2px 0 4px}
+.b{display:inline-block;font-size:11px;padding:0 8px;border-radius:10px;color:#fff;margin-right:5px}
+.ty{font-size:11px;color:var(--mut);margin-right:6px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gd);flex:none}
+.dn .bd{opacity:.55}.dn .r b{text-decoration:line-through}
+.pn{display:flex;justify-content:space-between;margin-top:14px}
+.pn a{background:var(--g);color:#f6efe0;padding:8px 16px;border-radius:20px;text-decoration:none}
+.cd{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:7px 11px;margin-bottom:6px;font-size:14px}
+.ck{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:14px}
+small{color:var(--mut)}
+.dh small{color:#eadfc4}
+.fb{font:inherit;font-size:13px;border:1px solid #c9a24b;background:none;color:#f6efe0;border-radius:16px;padding:3px 12px;margin:8px 6px 0 0;cursor:pointer}
+.fb.on{background:var(--gd);color:#14382a;font-weight:700}
+.fc{background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--w);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;transition:opacity .2s}
+.fc.vd{opacity:.55;border-left-color:var(--ln)}
+.tg2{display:inline-block;background:var(--g);color:#f6efe0;border-radius:10px;padding:0 9px;font-size:11px;margin:3px 4px 0 0}
+.vl{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+h4{margin:10px 0 6px;color:var(--mut);font-size:14px}
+.sc{display:flex;gap:10px}
+.im{flex:none;width:76px;height:76px;border-radius:10px;border:1px dashed var(--ln);display:grid;place-items:center;font-size:26px;overflow:hidden;background:var(--bg)}
+.im img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.mr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.mr input,.ctl select,.ctl input{font:inherit;font-size:13px;border:1px solid var(--ln);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--ink);min-width:0}
+.mr input{flex:1 1 110px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ctl input{flex:1 1 140px}
+.pl{font-size:12px;cursor:pointer;color:var(--w);margin-right:10px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pl{color:var(--gd)}}
+:root[data-theme=dark] .pl{color:var(--gd)}
+#lb{position:fixed;inset:0;background:#000d;z-index:50;display:grid;place-items:center}
+#lb img{max-width:94vw;max-height:90vh;background:#fff}
+details{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+details ul{margin:6px 0;padding-left:20px}
+.ec{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ec button{font:inherit;font-size:13px;border:1px solid var(--gd);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 9px;cursor:pointer}
+.th2{float:right;width:64px;height:64px;object-fit:cover;border-radius:8px;margin:0 0 6px 8px;background:var(--ln)}.th2.ph{display:grid;place-items:center;font-size:22px;opacity:.6}
+#md{position:fixed;inset:0;background:#000a;z-index:40;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.mb{background:var(--card);color:var(--ink);border-radius:14px;padding:14px;width:100%;max-width:520px;border:1px solid var(--gd)}
+.fl{display:block;font-size:13px;margin:8px 0}.fl input,.fl select,.fl textarea,.mb .mr input,.lg2 input{width:100%;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.mr2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.lg2{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+#sp{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--g);color:#f6efe0;border:1px solid var(--gd);border-radius:14px;padding:2px 10px;font-size:12px;z-index:30;display:none}
+#fab{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:2px solid var(--gd);background:var(--g);color:#f6efe0;font-size:20px;z-index:30;display:none}#fab.on{background:var(--gd);color:#14382a}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:#000d;color:#fff;padding:8px 14px;border-radius:10px;z-index:50;font-size:14px;max-width:90%}
+body:not(.ed) #v input[type=checkbox],body:not(.ed) #v .mr input{pointer-events:none;opacity:.5}
+.cd .fb,.mb .fb{color:var(--ink);border-color:var(--gd)}.cd .fb.on,.mb .fb.on{background:var(--gd);color:#14382a}
+</style></head><body>
+<nav id="n"></nav>
+<main id="v"></main>
+<script>
+const T={S:["📍","景點","#14382a"],F:["🍴","餐廳","#7a1f2b"],T:["🚆","交通","#2f5d7c"],H:["🛏️","住宿","#8a6a1f"],N:["ℹ️","備註","#6b6a5c"]};
+const B={P:["已付款","#2e7d4f"],K:["已訂","#2f6f8a"],D:["已付訂金・尾款未付","#b7791f"],V:["到店付款","#b7791f"],U:["未訂購","#8c1d40"],C:["待確認","#b3261e"],A:["已確認","#2e7d6f"],S:["補充建議","#6b5b95"]};
+/* 在確認清單打勾後，狀態自動轉換：待確認／未訂購 → 已訂；已付訂金 → 已付款；到店付款 → 已付款 */
+const FT={C:"K",U:"K",D:"P",V:"P"};
+/* 欄位：[類型, 時間, 名稱, 說明, 狀態, 地圖查詢(省略=名稱+當日城市；0=無), 營業時間(景點／餐廳), 固定勾選鍵(選填)] */
+let days=[
+["12/12","六","台北 → 布拉格 → 維也納","布拉格/維也納","Wien",[["T", "前一晚 22:20", "JX101：TPE → PRG", "TPE 22:20（前一晚）→ PRG 06:50；機票尚未訂", "", 0, "", "d0-0"], ["T", "09:30–10:15", "RegioJet：布拉格機場 → Praha ÚAN Florenc", "TWD 302", "", "Praha ÚAN Florenc", "", "d0-1"], ["N", "", "注意", "⚠️ 兩段巴士為分開車票，轉乘僅 45 分鐘", "", 0, "", "d0-2"], ["T", "11:00–15:50", "RegioJet：Florenc → Wien Hauptbahnhof", "TWD 1,738", "", "Wien Hauptbahnhof", "", "d0-3"], ["H", "", "住宿", "", "", "", "", "d0-4"], ["S", "", "Rathausplatz", "市政廳廣場聖誕市集", "", "Rathausplatz, 1010 Wien", "", "d0-5"]]],
+["12/13","日","維也納美景宮與老城","維也納","Wien",[["S", "", "Belvedere", "美景宮、聖誕市集、巴洛克宮殿、上宮倒影池、皇家花園", "", "", "聖誕市集（K&K Weihnachtsmarkt）週六日 10:00–21:00（ORF Wien 2026）；宮殿本身原表未列", "d1-0"], ["F", "午餐", "Reinthaler’s Beisl", "水煮牛肉 Tafelspitz", "", "", "11:00–23:00（表列）", "d1-1"], ["S", "", "Peterskirche", "聖彼得教堂，免費參觀", "", "", "09:00–19:00（表列）", "d1-2"], ["S", "", "Kohlmarkt", "精品購物街", "", "Kohlmarkt, 1010 Wien", "", "d1-3"], ["F", "", "Café Demel", "沙河蛋糕、皇帝煎餅", "", "", "10:00–19:00（表列）", "d1-4"], ["S", "", "Hofburg", "霍夫堡皇宮、皇室冬宮", "", "", "", "d1-5"], ["S", "傍晚", "Graben", "購物街，傍晚燈飾", "", "Graben, 1010 Wien", "", "d1-6"], ["S", "傍晚", "Stephansplatz", "史蒂芬廣場聖誕市集，傍晚燈飾", "", "Stephansplatz, 1010 Wien", "", "d1-7"], ["H", "", "住宿", "", "", "", "", "d1-8"]]],
+["12/14","一","維也納美泉宮與藝術史博物館","維也納","Wien",[["S", "", "Schönbrunn", "美泉宮、聖誕市集、皇室夏宮、黃色宮殿、皇家花園", "", "", "聖誕市集每日 10:00–21:00（Wien Tourismus 2026）；宮殿本身原表未列", "d2-0"], ["S", "", "Neptune Fountain", "海神噴泉", "", "Schönbrunn Neptune Fountain", "", "d2-1"], ["S", "", "Gloriette", "凱旋亭", "", "Gloriette Schönbrunn", "", "d2-2"], ["S", "下午", "Kunsthistorisches Museum", "藝術史博物館；週一開館已確認；尚未買票", "", "", "10:00–18:00（表列）", "d2-3"], ["S", "", "Maria-Theresien-Platz", "瑪麗亞特蕾莎廣場聖誕市集（Weihnachtsdorf）；已查證 2026 年有舉辦，11/20–12/26", "", "", "週一 11:00–21:00（Wien Tourismus；各站週末時間略有出入）", "d2-4"], ["S", "17:35–17:50", "Votivkirche", "沃蒂夫教堂：哥德復興式建築、99 公尺雙尖塔、夜間教堂外觀拍照；免費，僅參觀外觀；著名的 Light of Creation 沉浸式光影展所在地，本次不購票入場", "", "", "僅參觀外觀，不入場", "d2-v"], ["S", "約 18:00 起", "Spittelberg", "斯皮特爾貝格巷弄聖誕市集", "", "", "", "d2-5"], ["H", "", "住宿", "", "", "", "", "d2-6"]]],
+["12/15","二","維也納普拉特公園與金色大廳","維也納","Wien",[["F", "午餐（二選一）", "Schnitzelwirt", "炸豬排；與 Ribs of Vienna 二選一，當天決定", "", "", "11:00–22:00（表列）", "d3-0"], ["F", "午餐（二選一）", "Ribs of Vienna", "烤豬肋排；與 Schnitzelwirt 二選一，當天決定", "", "", "午餐 12:00–15:00（表列）", "d3-1"], ["S", "", "Prater", "普拉特公園", "", "", "", "d3-2"], ["S", "", "Karlskirche", "卡爾教堂、藝術聖誕市集", "", "", "", "d3-3"], ["S", "19:30–22:00", "Musikverein", "金色大廳聖誕音樂會，站票 EUR 20／人；建議 18:45 抵達；尚未買票", "", "", "", "d3-4"], ["H", "", "住宿", "", "", "", "", "d3-5"]]],
+["12/16","三","維也納 → 薩爾茲堡","薩爾茲堡","Salzburg",[["T", "06:57–09:49", "IC 542：Wien Hauptbahnhof → Salzburg Hauptbahnhof", "EUR 24.90 × 2", "", "Salzburg Hauptbahnhof", "", "d4-0"], ["H", "", "住宿", "", "", "", "", "d4-1"], ["S", "", "Mirabell Palace & Gardens", "米拉貝爾宮與花園、聖誕市集", "", "", "", "d4-2"], ["S", "", "Mozart Residence", "莫札特故居", "", "", "", "d4-3"], ["S", "", "Marko-Feingold-Steg", "馬卡特橋", "", "", "", "d4-4"], ["F", "午餐", "Balkan Grill Walter", "Bosna 招牌熱狗堡", "", "", "", "d4-5"], ["S", "", "Getreidegasse", "穀物巷、特色購物街", "", "", "", "d4-6"], ["S", "", "Mozart Geburtshaus", "莫札特出生地", "", "", "", "d4-7"], ["S", "", "Läderach", "瑞士巧克力", "", "", "", "d4-8"], ["S", "", "Alter Markt", "舊市場廣場", "", "", "", "d4-9"], ["F", "", "Confiserie Fürst", "藍銀包裝莫札特巧克力", "", "", "", "d4-10"], ["F", "", "Café Tomaselli", "百年咖啡館", "", "", "", "d4-11"], ["F", "", "Speisekammer Goldgasse", "煙囪捲，表列 EUR 8、僅收現金", "", "", "", "d4-12"], ["S", "", "Mozartplatz", "莫札特廣場、雕像、溜冰場", "", "", "", "d4-13"], ["S", "", "Residenzplatz、Domplatz", "主教宮廣場、大教堂廣場聖誕市集", "", "Residenzplatz Salzburg", "", "d4-14"], ["H", "", "住宿", "", "", "", "", "d4-15"]]],
+["12/17","四","薩爾茲堡要塞、紅牛機庫、海爾布倫宮","薩爾茲堡","Salzburg",[["S", "", "Kapitelplatz / Chapter Square", "金色大球", "", "", "", "d5-0"], ["S", "", "Hohensalzburg Fortress", "薩爾茲堡要塞；尚未買票。基本票（含纜車）成人 EUR 15.50（2026/11/23 起，trekhunt 轉述官網）；官網購票頁另見舊價 EUR 14.50、全包票 EUR 18.00，購票前請再核對官網", "", "", "09:30–17:00（官網，10–12 月）", "d5-1"], ["S", "", "St. Peter’s Abbey", "聖彼得修道院，免門票", "", "", "", "d5-2"], ["S", "", "St. Peter’s Cemetery", "聖彼得墓園，免費", "", "", "", "d5-3"], ["S", "", "Salzburg Cathedral", "薩爾茲堡大教堂、莫札特受洗地，外觀參觀", "", "", "", "d5-4"], ["F", "午餐", "午餐（未指定餐廳）", "尚未指定", "", 0, "", "d5-5"], ["S", "", "Red Bull Hangar-7", "紅牛機庫、飛機及賽車展覽", "", "", "", "d5-6"], ["S", "", "Hellbrunn Adventzauber", "海爾布倫宮聖誕市集；表列門票 EUR 8 含熱飲", "", "", "", "d5-7"], ["H", "", "住宿", "", "", "", "", "d5-8"]]],
+["12/18","五","薩爾茲堡 → 哈修塔特","哈修塔特","Hallstatt",[["T", "08:15–09:45", "150 號巴士：Salzburg → Bad Ischl Bahnhof", "免費；Guest Mobility Ticket 可用（已確認）；到站後轉火車；建議坐左側賞景", "", "Bad Ischl Bahnhof", "", "d6-0"], ["T", "10:04–10:24", "火車：Bad Ischl Bahnhof → Hallstatt Bahnhof", "班次待複核", "", "Hallstatt Bahnhof", "", "d6-1"], ["T", "10:30–10:37", "渡輪：Hallstatt Bahnhof → Hallstatt Markt", "舊班表，12/13 改點後須確認", "", "Hallstatt Markt", "", "d6-2"], ["H", "", "住宿", "", "", "", "", "d6-3"], ["S", "上午", "明信片觀景點、市集廣場、福音教堂、Apartment Luise", "補充建議：Apartment Luise 有 0 歐元紀念紙鈔", "", "Marktplatz Hallstatt", "", "d6-4"], ["F", "", "Rührwerk", "蛋撻", "", "", "10:00–17:00（表列）", "d6-5"], ["S", "約 12:45", "纜車、Skywalk 天空步道", "補充建議：先參觀 Skywalk 再去鹽礦；時間及營運須確認", "", "Hallstatt Skywalk", "", "d6-6"], ["S", "14:10", "Salzwelten Hallstatt", "鹽礦，場次列於原表；尚未訂", "", "", "", "d6-7"], ["F", "", "晚餐", "未指定餐廳", "", 0, "", "d6-8"], ["N", "", "飯店桑拿", "建議預約；尚未預約", "", 0, "", "d6-9"], ["H", "", "住宿", "", "", "", "", "d6-10"]]],
+["12/19","六","哈修塔特 → CK 小鎮","Český Krumlov","Český Krumlov",[["T", "10:30", "EU Shuttle：Hallstatt → Český Krumlov", "原表列此班，最終報價、集合點及訂位狀態待確認", "", 0, "", "d7-0"], ["H", "", "住宿", "", "", "", "", "d7-1"], ["S", "", "CK 小鎮舊城區", "Český Krumlov Old Town", "", "Český Krumlov Old Town", "", "d7-2"], ["S", "", "Svornosti Square", "協和廣場聖誕市集", "", "Náměstí Svornosti Český Krumlov", "10:00–19:00（表列）", "d7-3"], ["S", "18:00–19:30", "廣場傳統布拉格歌曲表演", "協和廣場", "", "Náměstí Svornosti Český Krumlov", "", "d7-4"], ["F", "", "Port 1560", "啤酒廠庭院、營火；16:00 開桶免費試飲，晚間不保證仍有", "", "", "活動 12:00–21:00（表列）", "d7-5"], ["S", "", "Seminární zahrada", "庫倫洛夫觀景台、城堡夜景", "", "", "", "d7-6"], ["S", "選配", "地方博物館庭院", "伯利恆和平之光", "", "Regional Museum Český Krumlov", "14:00–18:00（表列）", "d7-7"], ["H", "", "住宿", "", "", "", "", "d7-8"]]],
+["12/20","日","CK 小鎮城堡區 → 布拉格","Český Krumlov/布拉格","Český Krumlov",[["S", "", "Lazebnický most ＋ Latrán", "理髮師橋＋拉特朗老街", "", "", "", "d8-0"], ["S", "", "Castle Tower", "彩繪塔外觀，免費，不登塔", "", "Český Krumlov Castle Tower", "", "d8-1"], ["S", "", "Bear Moat", "護城熊，第一至第二庭院之間，冬季不一定看得到", "", "", "", "d8-2"], ["S", "", "城堡第二至第四庭院", "免費", "", "Český Krumlov Castle", "", "d8-3"], ["S", "", "Cloak Bridge", "斗篷橋", "", "", "", "d8-4"], ["S", "", "第五庭院至制高點", "拍照；冬季通行已確認沒問題", "", "Český Krumlov Castle Gardens", "", "d8-5"], ["F", "午餐", "Můstek Beer&Burger", "漢堡、炸雞、薯條", "", "", "12:00–15:00（表列）", "d8-6"], ["S", "", "Seminární zahrada", "庫倫洛夫觀景台、白天景色", "", "", "", "d8-7"], ["N", "約 15:00", "領行李", "建議 15:30 抵達 AN 巴士總站", "", 0, "", "d8-8"], ["T", "16:00–18:45", "RegioJet：Český Krumlov AN → Praha Na Knížecí", "TWD 914", "", "Praha Na Knížecí", "", "d8-9"], ["H", "", "住宿", "", "", "", "", "d8-10"], ["S", "", "Franz Kafka Rotating Head", "卡夫卡旋轉頭像", "", "Franz Kafka Rotating Head Praha", "", "d8-11"], ["S", "", "Wenceslas Square", "瓦茨拉夫廣場聖誕市集", "", "Wenceslas Square Praha", "10:00–22:00（表列）", "d8-12"], ["N", "", "超市採買", "視營業時間", "", 0, "", "d8-13"]]],
+["12/21","一","布拉格老城區","布拉格","Praha",[["F", "午餐", "Pork’s Vodičkova", "捷克烤豬腳", "", "", "", "d9-0"], ["S", "", "Náměstí Republiky", "共和國廣場聖誕市集", "", "", "", "d9-1"], ["S", "", "Municipal House", "市民會館", "", "", "", "d9-2"], ["S", "", "Powder Tower", "火藥塔", "", "", "", "d9-3"], ["S", "", "Celetná", "歷史購物街", "", "", "", "d9-4"], ["S", "", "Church of Our Lady before Týn", "提恩教堂", "", "", "", "d9-5"], ["S", "", "Old Town Square", "老城廣場聖誕市集", "", "", "", "d9-6"], ["S", "整點", "Astronomical Clock", "天文鐘、整點報時", "", "", "", "d9-7"], ["S", "建議 09:00", "Old Town Hall Tower", "老市政廳登塔，建議早上 09:00 早鳥票；參考 175 CZK，原價 350 CZK，須確認", "", "", "", "d9-8"], ["F", "", "Terasa U Prince", "景觀咖啡廳", "", "", "", "d9-9"], ["F", "", "Candy Miners", "糖果店", "", "", "09:00–21:00（表列）", "d9-10"], ["S", "", "Mariánské náměstí", "瑪麗亞廣場聖誕市集", "", "", "", "d9-11"], ["H", "", "住宿", "", "", "", "", "d9-12"]]],
+["12/22","二","布拉格河岸與小城區","布拉格","Praha",[["S", "", "Letná Park", "萊特納公園、黃金布拉格全景", "", "", "", "d10-0"], ["F", "午餐", "Restaurant Mlýnec", "牛排、查理大橋景觀；建議預約", "", "", "11:30–13:30（表列）", "d10-1"], ["S", "", "Old Town Bridge Tower", "老城橋塔外觀", "", "", "", "d10-2"], ["S", "", "Charles Bridge", "查理大橋", "", "", "", "d10-3"], ["S", "", "Lennon Wall", "藍儂牆", "", "", "", "d10-4"], ["S", "", "Kampa Island", "康帕島", "", "", "", "d10-5"], ["S", "夜景", "Charles Bridge", "查理大橋夜景", "", "", "", "d10-6"], ["H", "", "住宿", "", "", "", "", "d10-7"]]],
+["12/23","三","布拉格城堡與和平廣場","布拉格","Praha",[["F", "早午餐", "Nerudova 211 Café", "", "", "", "08:00–18:00（表列）", "d11-0"], ["S", "", "Nerudova", "涅魯達老街", "", "", "", "d11-1"], ["S", "", "Hradčanské náměstí", "城堡廣場", "", "", "", "d11-2"], ["S", "冬季建議 15:30 前", "Prague Castle", "主要套票參考 450 CZK／人；套票景點：聖維特主教座堂、舊皇宮、聖喬治教堂、黃金巷；尚未買票", "", "", "", "d11-3"], ["S", "", "Náměstí Míru", "和平廣場聖誕市集", "", "", "10:00–20:00（表列）", "d11-4"], ["N", "", "最後採買、整理行李", "超市採買請於 12/23 前完成", "", 0, "", "d11-5"], ["H", "", "住宿", "", "", "", "", "d11-6"]]],
+["12/24","四","布拉格 → 台北","布拉格/台北","Praha",[["N", "", "不安排觀光", "", "", 0, "", "d12-0"], ["T", "建議 06:30", "退房 → 地鐵 A 線 → Nádraží Veleslavín → 59 號無軌電車 → 機場 Terminal 1", "目標 07:30–07:45 抵達；平安夜行駛班次待確認", "", "Nádraží Veleslavín", "", "d12-1"], ["T", "10:55", "JX102：PRG → TPE", "PRG 10:55 → TPE 隔日 07:10（12/25 抵台）；機票尚未訂", "", 0, "", "d12-2"]]]
+];
+const route=[["台北","前一晚出發"],["布拉格","12/12 轉車"],["維也納","12/12–12/16"],["薩爾茲堡","12/16–12/18"],["哈修塔特","12/18–12/19"],["Český Krumlov","12/19–12/20"],["布拉格","12/20–12/24"],["台北","12/25 抵台"]];
+const $=s=>document.querySelector(s),E=encodeURIComponent;
+const NS="v11t:";/* 測試版使用獨立的本機儲存鍵，不影響正式版 */
+const L=k=>{try{return localStorage.getItem(NS+k)}catch(e){return null}};
+const W=(k,v)=>{try{localStorage.setItem(NS+k,v);return true}catch(e){console.error(e);alert("本機儲存失敗：請勿關閉頁面，請先同步或匯出備份。");return false}};
+const LL=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let done={};try{done=JSON.parse(L("ck")||"{}")}catch(e){}
+const st=L("theme");if(st)document.documentElement.dataset.theme=st;
+/* 確認清單的勾選鍵（住宿以名稱共用一個）與換算後狀態 */
+const ok=(it,k)=>it[0]=="H"?"oh-"+it[2]:"o"+k;
+const es=(it,k)=>FT[it[4]]&&done[ok(it,k)]?FT[it[4]]:it[4];
+const bg=s=>s?`<span class="b" style="background:${B[s][1]}">${B[s][0]}</span>`:"";
+const mp=(it,q)=>{const m=it[5];if(m===0||(it[0]=="N"&&!m))return"";return"https://www.google.com/maps/search/?api=1&query="+E(m||(it[8]||it[2])+" "+q)};
+const lk=(it,q)=>{const u=mp(it,q);return u?`<a href="${u}" target="_blank" rel="noopener">🗺 Google Maps</a>`:""};
+const item=(it,k,q)=>{const[t,tm,n,no]=it,y=T[t],h=(t=="S"||t=="F")?`<div class="hr">🕘 營業時間：${it[6]||"原表未列"}</div>`:"";
+return `<li class="it ${done[k]?"dn":""}"><div class="ic" style="background:${y[2]}">${y[0]}</div><div class="bd"><div class="r"><div>${tm?`<span class="tm">${tm}</span>`:""}<b>${n}</b></div><input type="checkbox" data-k="${k}" ${done[k]?"checked":""} aria-label="完成"></div>${no?`<div class="no">${no}</div>`:""}${h}<div>${bg(es(it,k))}<span class="ty">${y[1]}</span>${lk(it,q)}</div>${ectl(k)}</div></li>`};
+const K=(x,i,j)=>x[7]||`d${i}-${j}`;
+const prog=i=>{const n=days[i][5].length;return[days[i][5].filter((x,j)=>done[K(x,i,j)]).length,n]};
+function home(){
+return `<section class="hero"><button class="th" id="th" aria-label="切換深淺色">🌓</button><div class="kk">CHRISTMAS JOURNEY 2026</div><h1>奧地利・捷克<br>聖誕雙人旅行</h1><p>2026/12/12（六）– 12/24（四）・12/25 抵台</p><p>旅客 2 人・無自駕</p><p>聖誕市集・歷史建築・自然風景・美食・攝影</p><div class="rt">${route.map(r=>`<span>${r[0]}<small>${r[1]}</small></span>`).join("")}</div></section>
+<div class="lg">${Object.keys(B).map(k=>bg(k)).join("")}<span>｜</span>${Object.values(T).map(y=>y[0]+y[1]).join("　")}</div>
+<small>未列時間的景點按順序排列，不代表固定預約時間。營業時間僅填入原表（標示「表列」）或已查證的資料，沒有資料的標示「原表未列」，請以 Google Maps 為準。</small>
+<h3>每日行程</h3><div class="gr">${days.map((d,i)=>{const[c,n]=prog(i);return `<a class="dc" href="#d${i+1}"><b>${d[0]}（${d[1]}）</b><div>${d[2]}</div><div class="pg"><i style="width:${c/n*100}%"></i></div><small>${d[3]}・${c}/${n}</small></a>`}).join("")}</div>
+<h3>離線與備份</h3><p style="font-size:14px">行程與清單由雲端同步（雙人共用），並快取在本機：離線時可瀏覽已載入的內容，離線修改會在恢復網路後同步。離線關閉網頁後重新開啟不保證成功，出發前請另外截圖備份。Google Maps 連結需要網路。</p>`}
+function day(i){const d=days[i],[c,n]=prog(i);
+return `<div class="dh"><div class="dt">${d[0]}<small>（${d[1]}）</small></div><h2>${d[2]}</h2>${d[3].split("/").map(x=>`<span class="tg">${x}</span>`).join("")}<div class="pg"><i style="width:${c/n*100}%"></i></div><small>${c}/${n} 已完成</small></div><ol class="tl">${d[5].map((it,j)=>item(it,K(it,i,j),d[4])).join("")}</ol>${EDIT?`<button type="button" class="fb on" data-e="add" data-kind="day" data-grp="d${i+1}">＋ 新增行程</button>`:""}<div class="pn">${i?`<a href="#d${i}">← ${days[i-1][0]}</a>`:"<span></span>"}${i<days.length-1?`<a href="#d${i+2}">${days[i+1][0]} →</a>`:"<span></span>"}</div>`}
+const tcard=(it,q,k)=>`<div class="cd">${it[1]?`<span class="tm">${it[1]}</span>`:""}<b>${it[2]}</b><br>${it[3]?`<small>${it[3]}</small><br>`:""}${bg(es(it,k))}${lk(it,q)}</div>`;
+function info(){let t="",h={};
+days.forEach((d,i)=>{const r=d[5].map((x,j)=>[x,j]).filter(([x])=>x[0]=="T");if(r.length)t+=`<h3><a href="#d${i+1}">${d[0]}（${d[1]}）</a></h3>`+r.map(([x,j])=>tcard(x,d[4],K(x,i,j))).join("");
+d[5].filter(x=>x[0]=="H").forEach(x=>{(h[x[2]]=h[x[2]]||{x,q:d[4],d:[]}).d.push(d[0])})});
+return `<h3>交通一覽</h3><small>由每日行程自動彙整；班次與票價以行程文字檔為準。</small>${t}
+<h3>布拉格市區交通</h3><div class="cd"><small>先前規劃參考，非本次重新查證，票價及規則待出發前確認。</small><br>不建議購買 Prague Visitor Pass；以市政廳與城堡單獨購票為主。<br>PID Lítačka APP：30 分鐘 36 CZK、90 分鐘 46 CZK、24 小時 140 CZK、72 小時 340 CZK；大型行李票參考 23 CZK。依實際搭乘需求購票。</div>
+<h3>布拉格超市</h3><div class="cd">12/23 前完成主要採買；視營業時間。<br>${["Tesco Národní","BILLA Quadrio","DELMART Quadrio","Albert"].map(n=>`<a href="https://www.google.com/maps/search/?api=1&query=${E(n+" Praha")}" target="_blank" rel="noopener">${n}</a>`).join("　")}</div>
+<h3>住宿一覽</h3>${Object.values(h).map(o=>tcard([0,o.d.join("、"),o.x[2],o.x[3],o.x[4],o.x[5]],o.q,"")).join("")}`}
+const cb=(k,n,no,s)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${done[k]?"checked":""}><span><b>${n}</b> ${bg(s)}${no?`<br><small>${no}</small>`:""}</span></label>`;
+function chk(){const s=CHK;let a="",seen={};
+days.forEach((d,i)=>{const r=[];d[5].forEach((x,j)=>{if(!FT[x[4]])return;if(x[0]=="H"){if(seen[x[2]])return;seen[x[2]]=1}r.push([x,j])});
+if(r.length)a+=`<h3><a href="#d${i+1}">${d[0]}（${d[1]}）</a></h3>`+r.map(([x,j])=>{const k=K(x,i,j);return cb(ok(x,k),x[2],x[3],es(x,k))}).join("")});
+return `<h3>待訂購／待付款／待確認</h3><small>依每日行程自動彙整。在這裡打勾後，該項目的狀態會自動變成「已訂」（已付訂金、到店付款則變成「已付款」），行程裡的項目不會被劃掉。</small>${a}<h3>出發前準備</h3>${s.map(x=>cb(x.id,x.text)+ectl(x.id)).join("")}${EDIT?`<button type="button" class="fb on" data-e="add" data-kind="check">＋ 新增項目</button>`:""}`}
+/* ===== 備選餐廳與美食 =====
+新增城市：在 FOOD 加一個物件 {id:"短代號",flag:"旗幟",zh:"中文名",en:"English",list:[]}，list 沒有餐廳時不會顯示。
+新增餐廳：在該城市 list 加 {id:"固定且唯一",n:"名稱",t:"類型A／類型B",r:"推薦餐點",a:"地址",no:"備註"}。
+勾選狀態的鍵為 f:城市id-餐廳id，id 一旦決定請勿更改，否則已勾選紀錄會對不上。 */
+let FOOD=[
+{id:"vie",flag:"🇦🇹",zh:"維也納",en:"Vienna",list:[
+{id:"paremi",n:"PARÉMI Boulangerie – Pâtisserie",t:"法式麵包／甜點／早餐",r:"開心果可頌（必吃）、巧克力可頌、馬卡龍",a:"Bäckerstraße 10, 1010 Wien, Austria",no:"週日及週一公休，建議早點前往。"},
+{id:"vietthao",n:"Viet Thao Restaurant",t:"越南料理",r:"越南牛肉河粉、越南煎餅、脆皮豬肉",a:"Friedrichstraße 2, 1010 Wien, Austria",no:"主要供應晚餐，適合想吃亞洲料理時前往。"},
+{id:"takumi-kruger",n:"Takumi Wien Krugerstraße Tonkotsu",t:"日式拉麵",r:"豚骨拉麵、黑蒜叉燒拉麵、唐揚雞",a:"Krugerstraße 5/4, 1010 Wien, Austria",no:"天氣寒冷時適合吃一碗熱拉麵。"},
+{id:"gmoakeller",n:"Gmoa Keller",t:"傳統奧地利料理",r:"維也納炸小牛排、Tafelspitz 水煮牛肉、洋蔥牛排",a:"Am Heumarkt 25, 1030 Wien, Austria",no:"歷史悠久的傳統維也納餐館。"},
+{id:"reinthaler",n:"Reinthaler's Beisl",t:"傳統奧地利料理",r:"Tafelspitz 水煮牛肉、維也納炸肉排、Goulash 燉牛肉",a:"Dorotheergasse 2-4, 1010 Wien, Austria",no:"市中心人氣餐館，尖峰時段可能需要排隊。"},
+{id:"daskimchi",n:"Das Kimchi",t:"韓式料理",r:"韓式烤肉、石鍋拌飯、泡菜鍋、海鮮煎餅",a:"Marxergasse 15, 1030 Wien, Austria",no:"適合想吃白飯、熱湯及亞洲料理時前往。"}]},
+{id:"prg",flag:"🇨🇿",zh:"布拉格",en:"Prague",list:[
+{id:"lola",n:"Lola - Vermut y Tapas",t:"西班牙料理／Tapas 小食",r:"蒜香蝦、伊比利火腿、加利西亞章魚、西班牙馬鈴薯烘蛋、巴斯克乳酪蛋糕",a:"Myslíkova 20, Praha 2, Czechia",no:"適合兩人點多道料理分食。"},
+{id:"takumi-quadrio",n:"Takumi Quadrio",t:"日式拉麵",r:"味噌拉麵、唐揚雞、日式煎餃",a:"Vladislavova 2121/21, 110 00 Praha, Czechia",no:"位於 Quadrio 商場、卡夫卡旋轉頭像旁，距離布拉格住宿很近。"},
+{id:"cafelouvre",n:"Café Louvre",t:"百年咖啡館／捷克料理／甜點",r:"Svíčková 捷克奶油燉牛肉、Goulash 燉牛肉、熱巧克力、藍莓蛋糕",a:"Národní 22, 110 00 Praha, Czechia",no:"1902 年創立的歷史咖啡館，愛因斯坦及卡夫卡曾經造訪，適合早餐、下午茶或正餐。"}]},
+{id:"szg",flag:"🇦🇹",zh:"薩爾茲堡",en:"Salzburg",list:[]},
+{id:"hst",flag:"🇦🇹",zh:"哈修塔特",en:"Hallstatt",list:[
+{id:"imbiss",n:"IMBISS Kebab（Hallstatt Imbiss）",t:"土耳其料理／平價速食",r:"Döner Kebab 土耳其烤肉三明治、Dürüm 烤肉捲、Falafel 炸鷹嘴豆丸、薯條",p:"€7～12／人",a:"Landungsplatz 101, 4830 Hallstatt, Austria",no:"位於渡輪碼頭及 Heritage Hotel 附近，適合快速解決午餐，價格相對正式餐廳便宜。建議準備現金，冬季營業時間及價格以現場為準。"}]},
+{id:"ck",flag:"🇨🇿",zh:"CK 小鎮",en:"Český Krumlov",list:[]}
+];
+let ff=L("ff")=="todo"?"todo":"all";
+const fk=(c,r)=>r.k;
+function food(){const cs=FOOD.filter(c=>c.list.length||EDIT),n=cs.reduce((s,c)=>s+c.list.length,0),v=cs.reduce((s,c)=>s+c.list.filter(r=>done[fk(c,r)]).length,0);
+let h=`<div class="dh"><h2>🍴 備選餐廳與美食</h2><small>全部已造訪 ${v}/${n}</small><div class="pg"><i style="width:${n?v/n*100:0}%"></i></div><button type="button" class="fb ${ff=="all"?"on":""}" data-f="all">全部餐廳 ${n}</button><button type="button" class="fb ${ff=="todo"?"on":""}" data-f="todo">尚未造訪 ${n-v}</button></div>`;
+cs.forEach(c=>{const l=ff=="todo"?c.list.filter(r=>!done[fk(c,r)]):c.list;if(!l.length&&!EDIT)return;const cv=c.list.filter(r=>done[fk(c,r)]).length;
+h+=`<h3>${c.flag} ${c.zh} ${c.en} <small>${cv}/${c.list.length}</small></h3>`+l.map(r=>{const k=fk(c,r),u="https://www.google.com/maps/search/?api=1&query="+E((r.rn||r.n)+" "+(r.ra||r.a));
+return `<div class="fc ${done[k]?"vd":""}">${phThumb(k)}<div class="r"><div><b>${r.n}</b><div>${r.t.split("／").map(x=>`<span class="tg2">${x}</span>`).join("")}</div></div><label class="vl"><input type="checkbox" data-k="${k}" ${done[k]?"checked":""} aria-label="已造訪"><small>已造訪</small></label></div><div class="no"><b>推薦：</b>${r.r}</div>${r.p?`<div class="no">💰 預估價格：${r.p}</div>`:""}<div class="no">📍 ${r.a}</div>${r.no?`<div class="no">💡 ${r.no}</div>`:""}<a href="${u}" target="_blank" rel="noopener">🗺 Google Maps 導航</a>${ectl(k)}</div>`}).join("")+(EDIT?`<button type="button" class="fb on" data-e="add" data-kind="food" data-grp="${c.id}">＋ 新增餐廳</button>`:"")});
+if(ff=="todo"&&n&&v==n)h+=`<div class="cd">🎉 全部餐廳都已造訪</div>`;
+return h}
+/* ===== 超市必買／聖誕市集必吃 =====
+勾選鍵：s:商品id（超市）、m:品項id（市集）；數量、備註、實際價格、地點存在 localStorage "meta"；自訂商品存在 "cu"；自選照片存在 "ph:id"。
+要內嵌商品照片：在 IMG 加入 "商品id":"data:image/jpeg;base64,..."（例如 "cz-kofola"）。 */
+const IMG={};
+const CN={at:"🇦🇹 奧地利",cz:"🇨🇿 捷克"},CITY={at:["維也納","薩爾茲堡","Hellbrunn"],cz:["CK 小鎮","布拉格"]};
+const AL={0:["不含酒精","#2e7d4f"],1:["含酒精","#b3261e"],2:["通常含酒精","#b3261e"],3:["通常不含酒精，仍應確認","#b7791f"]};
+let meta={},cu=[],adding=false,cur="";try{meta=JSON.parse(L("meta")||"{}");cu=JSON.parse(L("cu")||"[]")}catch(e){}
+const fs={shop:{c:"",t:"",s:"",q:""},xmas:{c:"",city:"",t:"",s:"",q:""}};
+const ev=x=>String(x||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const ph=id=>IMG[id]||L("ph:"+id)||"";
+/* [id, 國家, 類型, 原文, 中文, 特色, 可能販售, 一般參考價格, 促銷參考價格, 備註] */
+let SHOP=[
+["cz-kofola","cz","飲料","Kofola Originál","捷克草本可樂","捷克斯洛伐克經典汽水，帶有草本、甘草風味，與一般可樂不同。包裝：白色及橘色標籤、黑色飲料。","BILLA、Albert、Tesco、Lidl","500ml：20～30 CZK；2L：22～45 CZK","","建議買小瓶在旅途中品嘗即可，不必特別帶回台灣。"],
+["cz-bohemia","cz","零食","Bohemia Kreksy Sýrové","起司脆餅","鹹香起司口味、酥脆餅乾。包裝：紅黃色袋裝，有起司及餅乾圖案。","BILLA、Albert、Tesco","30～50 CZK／包（預估）","",""],
+["cz-dupetky","cz","零食","Dupetky Cibule, med a hořčice","洋蔥蜂蜜芥末薄脆餅","薄脆烘烤餅乾，帶有洋蔥、蜂蜜及芥末的甜鹹風味。包裝：深藍色袋裝、黃色封邊。","Tesco、Albert、BILLA","70g：20～35 CZK（預估）；160g Tesco 參考原價 48.90 CZK","160g Tesco Clubcard 會員價 34.90 CZK（優惠至 2026/12/26）",""],
+["cz-kolonada","cz","零食","Kolonáda Lázeňské oplatky","捷克溫泉薄餅","捷克傳統圓形薄餅，常見榛果、巧克力及香草口味。","BILLA、Albert、Tesco、紀念品店","35～80 CZK／盒（預估）","","適合當伴手禮，但容易壓碎。"],
+["cz-studentska","cz","巧克力","Studentská pečeť","捷克經典巧克力","常見含有堅果、葡萄乾及果凍的巧克力。","BILLA、Albert、Tesco","50～100 CZK／大片，依重量及促銷而異（預估）","",""],
+["cz-horalky","cz","零食","Horalky","花生威化餅","花生內餡及巧克力風味威化餅，源自斯洛伐克，在捷克也很常見。","BILLA、Albert、Tesco、Lidl","10～25 CZK／條（預估）","","體積小、適合大量購買送人。"],
+["at-mozarttee","at","茶","Mozart Tee","莫札特紅茶","莫札特主題紀念茶品。","優先找薩爾茲堡茶葉專賣店、紀念品店；也可看 BILLA PLUS、INTERSPAR","€4～10／盒（暫估）","","尚未確認確切品牌及包裝，因此不放商品圖片，請勿用其他商品圖片冒充同款。"],
+["at-manner","at","零食","Manner Original Neapolitaner","榛果威化餅","奧地利經典榛果威化餅，粉紅色包裝。","BILLA、SPAR、INTERSPAR、Manner 專賣店","75g：€1～2（預估）","","價格親民，適合送同事。"],
+["at-mirabell","at","巧克力","Mozartkugeln（Mirabell）","莫札特巧克力球（超市版）","開心果杏仁膏、牛軋糖及巧克力組成的經典甜點。常見紅金色包裝，超市容易找到。","超市","€4～9／盒，依重量而異（預估）","","與 Fürst 版本分開，不要混用商品圖片。"],
+["at-furst","at","巧克力","Mozartkugeln（Fürst）","莫札特巧克力球（Fürst 手工版）","藍銀色包裝，薩爾茲堡原創手工版本。","優先在 Fürst 專賣店購買","€2～3／顆（預估）","","與 Mirabell 版本分開，不要混用商品圖片。"],
+["at-almdudler","at","飲料","Almdudler","奧地利草本汽水","奧地利經典阿爾卑斯山草本風味汽水。","BILLA、SPAR、INTERSPAR","500ml：€1.3～2.5（預估）","","部分飲料包裝需另外支付 €0.25 押金，可至回收機退還。"],
+["at-zotter","at","巧克力","Zotter Schokolade","奧地利特色巧克力","有機、公平貿易巧克力，有許多特殊內餡及口味。","大型超市、有機食品店、巧克力專賣店","€4～6.5／片（預估）","",""]
+].map(([id,c,t,o,z,f,s,p,pr,n])=>({id,c,t,o,z,f,s,p,pr,n,k:"s:"+id}));
+const SL=()=>SHOP;
+/* [id, 國家, 分類, 原文, 中文, 特色, 參考價格, 酒精(0無/1含/2通常含/3通常不含), 優先推薦] */
+let XM=[
+["at-bratwurst","at","鹹食","Bratwurst","德奧烤香腸","烤香腸搭配麵包及芥末醬。","€6～9"],
+["at-kasekrainer","at","鹹食","Käsekrainer","起司香腸","香腸內含起司，烤過後香濃多汁。","€6～9",,1],
+["at-bosna","at","鹹食","Bosna","薩爾茲堡特色熱狗","烤香腸、洋蔥、咖哩粉及麵包。薩爾茲堡特色，優先品嘗。","€5～8",,1],
+["at-raclette","at","鹹食","Raclettebrot","瑞士融化起司麵包","將加熱融化的起司刮在麵包上。","€7～11"],
+["at-ofenkartoffel","at","鹹食","Ofenkartoffel","烤馬鈴薯","搭配酸奶油、起司或其他配料。","€7～11"],
+["at-langos","at","鹹食","Langos","匈牙利炸麵餅","蒜香炸麵餅，可搭配起司及酸奶油。","€5～9"],
+["at-kaiserschmarrn","at","甜食","Kaiserschmarrn","皇帝鬆餅","撕成小塊的蓬鬆鬆餅，搭配糖粉及果醬；適合兩人分食。","€8～13",,1],
+["at-maroni","at","甜食","Maroni","烤栗子","冬季經典街頭小吃。","€4～7／小份"],
+["at-mandeln","at","甜食","Gebrannte Mandeln","糖衣烤杏仁","焦糖裹覆的香脆杏仁。","€4～7／100g"],
+["at-lebkuchen","at","甜食","Lebkuchen","薑餅","香料蜂蜜餅乾，常見心形裝飾。","€3～8"],
+["at-apfelstrudel","at","甜食","Apfelstrudel","蘋果捲","薄皮包裹蘋果、肉桂等內餡。","€5～8"],
+["at-schokofruchte","at","甜食","Schokofrüchte","巧克力水果串","草莓、香蕉等水果裹上巧克力。","€5～9"],
+["at-gluhwein","at","熱飲","Glühwein","熱紅酒","加入肉桂、丁香等香料的熱葡萄酒。","€4.5～7",1],
+["at-punsch","at","熱飲","Punsch","熱潘趣酒","水果、香料及蘭姆酒等調製的熱飲。","€5～8",2],
+["at-kinderpunsch","at","熱飲","Kinderpunsch","無酒精熱潘趣飲","水果及香料熱飲。","€3.5～5.5",0],
+["at-schoko","at","熱飲","Heiße Schokolade","熱巧克力","","€4～6.5"],
+["cz-klobasa","cz","鹹食","Klobása","捷克烤香腸","烤肉腸搭配麵包、芥末醬。","120～180 CZK（2026 老城廣場報導 180 CZK；和平廣場報導 140 CZK）",,1],
+["cz-langos","cz","鹹食","Langoš","匈牙利炸麵餅","蒜泥、起司及番茄醬搭配油炸麵餅。","120～200 CZK",,1],
+["cz-bramborak","cz","鹹食","Bramborák","捷克馬鈴薯煎餅","馬鈴薯絲搭配大蒜及香料煎製。","80～150 CZK（預估）",,1],
+["cz-sunka","cz","鹹食","Pražská šunka","布拉格火腿","烤製或煙燻豬肉火腿。⚠️ 通常依重量計價，並非整份價格，點餐前必須確認重量及總價。","90～150 CZK／100g（預估）"],
+["cz-spirala","cz","鹹食","Bramborová spirála","旋風馬鈴薯","整顆馬鈴薯切成螺旋狀油炸。","80～120 CZK（2026 老城廣場報導 100 CZK）"],
+["cz-smazeny","cz","鹹食","Smažený sýr","炸起司","裹粉油炸的起司，可搭配麵包及塔塔醬。","120～200 CZK（預估）"],
+["cz-rybi","cz","鹹食","Rybí polévka","捷克聖誕魚湯","捷克聖誕節傳統魚湯。","80～120 CZK（2026 和平廣場報導 85 CZK）"],
+["cz-trdelnik","cz","甜食","Trdelník","煙囪捲","旋轉烘烤麵糰，裹上糖及肉桂。布拉格著名觀光小吃，但並非捷克原創傳統甜點。","原味 100～150 CZK；加冰淇淋或巧克力內餡 150～230 CZK"],
+["cz-palacinky","cz","甜食","Palačinky","捷克可麗餅","搭配果醬、巧克力或水果。","120～180 CZK"],
+["cz-kolace","cz","甜食","Koláče","捷克傳統甜麵包","常見罌粟籽、果醬及乳酪內餡。","45～90 CZK（預估）"],
+["cz-pernik","cz","甜食","Perník","捷克薑餅","蜂蜜及香料餅乾，常有聖誕裝飾。","50～120 CZK（預估）"],
+["cz-kastany","cz","甜食","Pečené kaštany","烤栗子","","60～100 CZK／小份"],
+["cz-svarak","cz","熱飲及啤酒","Svařák","捷克熱紅酒","","90～130 CZK（2026 老城廣場報導 100 CZK；和平廣場 90 CZK／200ml）",1],
+["cz-punc","cz","熱飲及啤酒","Punč","熱潘趣酒","","90～150 CZK（預估）",2],
+["cz-medovina","cz","熱飲及啤酒","Medovina","蜂蜜酒","以蜂蜜發酵製成，可熱飲。","100～140 CZK",1,1],
+["cz-horka","cz","熱飲及啤酒","Horká čokoláda","熱巧克力","","100～140 CZK"],
+["cz-jablecny","cz","熱飲及啤酒","Horký jablečný nápoj","熱蘋果飲","","60～90 CZK",3],
+["cz-pivo","cz","熱飲及啤酒","Pivo","捷克啤酒","","65～100 CZK／400～500ml",1]
+].map(([id,c,t,o,z,f,p,al,pri])=>({id,c,t,o,z,f,p,al,pri,k:"m:"+id}));
+const inp=(id,f,ph)=>`<input type="text" data-mi="${id}" data-mf="${f}" value="${ev((meta[id]||{})[f])}" placeholder="${ph}">`;
+const card=(r,X)=>{const k=r.k,im=phurl(r.k),M=meta[r.id]||{},a=X&&AL[r.al];
+return `<div class="fc ${done[k]?"vd":""}"><div class="sc"><div class="im">${im?`<img src="${im}" data-zoom="1" alt="${ev(r.o)}">`:(X?"🍽":"📷")}</div><div style="flex:1;min-width:0"><div class="r"><div><b>${r.o}</b>${r.z?`<br><small>${r.z}</small>`:""}</div><label class="vl"><input type="checkbox" data-k="${k}" ${done[k]?"checked":""} aria-label="${X?"已品嘗":"已購買"}"><small>${X?"已品嘗":"已購買"}</small></label></div><span class="tg2">${CN[r.c]}</span><span class="tg2">${r.t}</span>${r.pri?`<span class="tg2" style="background:#8c1d40">⭐ 優先推薦</span>`:""}${a?`<span class="tg2" style="background:${a[1]}">${a[0]}</span>`:""}</div></div>${r.f?`<div class="no">${r.f}</div>`:""}${X?`<div class="no">💰 參考價格：${r.p}</div>`:`${r.s?`<div class="no">🛒 可能販售：${r.s}</div>`:""}${r.p?`<div class="no">💰 一般參考價格：${r.p}</div>`:""}${r.pr?`<div class="no">🏷 促銷參考價格：${r.pr}</div>`:""}`}${r.n?`<div class="no">💡 ${r.n}</div>`:""}<div class="mr">${X?inp(r.id,"p","實際購買價格")+inp(r.id,"w","購買地點"):`<input type="number" min="0" inputmode="numeric" data-mi="${r.id}" data-mf="q" value="${ev(M.q)}" placeholder="數量" style="flex:0 0 70px">`+inp(r.id,"n","我的備註")}</div>${ectl(r.k)}</div>`};
+function lst(pg){const X=pg=="xmas",F=fs[pg],all=X?XM:SL(),q=F.q.toLowerCase();let h="";
+(X?["at","cz"]:["cz","at"]).forEach(c=>{const ca=all.filter(r=>r.c==c);if(!ca.length)return;
+const l=ca.filter(r=>(!F.c||F.c==c)&&(!F.t||r.t==F.t)&&(!F.s||(F.s=="done")==!!done[r.k])&&(!F.city||CITY[c].includes(F.city))&&(!q||[r.o,r.z,r.f,r.s,r.n].join(" ").toLowerCase().includes(q)));
+if(!l.length)return;const v=ca.filter(r=>done[r.k]).length;
+h+=`<h3>${CN[c]} <small>${X?"已品嘗":"已購買"} ${v}/${ca.length}${X?"・適用："+CITY[c].join("、"):""}</small></h3>`;
+let g="";l.forEach(r=>{if(X&&r.t!=g){g=r.t;h+=`<h4>${g}</h4>`}h+=card(r,X)})});
+return h||`<div class="cd">沒有符合條件的項目</div>`}
+const tips=()=>`<details><summary>⚠️ 聖誕市集消費防踩雷指南</summary><ul><li>奧地利熱飲杯押金 Pfand：通常另外收取約 €3～6，實際依市集規定。</li><li>捷克熱飲杯押金 Záloha：部分市集收取約 50～100 CZK，也可能使用無押金紙杯。</li><li>不想收藏杯子，喝完後記得依攤位規定退杯取回押金。</li><li>火腿、烤肉、堅果等商品可能按重量計價，注意 €/100g 或 Kč/100g。</li><li>點餐前確認總價，避免店員直接切過大的份量。</li><li>部分攤位只收現金。</li><li>布拉格老城廣場及瓦茨拉夫廣場的餐飲通常較貴，和平廣場可優先安排正餐。</li><li>兩人可以分食香腸、炸麵餅及甜點，才能品嘗更多種類。</li><li>價格區間僅供比較，不是官方統一定價，也不是強制的最高合理售價。</li><li>所有未經實際菜單確認的價格均標示為預估價。</li></ul><b>德文</b><ul><li>Wie viel kostet das insgesamt?（這個總共多少錢？）</li><li>Ist das pro 100 Gramm?（這是每 100 公克的價格嗎？）</li><li>Ist der Pfand im Preis enthalten?（價格包含杯子押金嗎？）</li><li>Ohne Alkohol, bitte.（請給我無酒精的。）</li></ul><b>捷克文</b><ul><li>Kolik to stojí celkem?（這個總共多少錢？）</li><li>Je to cena za 100 gramů?（這是每 100 公克的價格嗎？）</li><li>Je záloha za kelímek v ceně?（價格包含杯子押金嗎？）</li><li>Bez alkoholu, prosím.（請給我無酒精的。）</li></ul></details>`;
+const note=()=>`<details><summary>🛒 超市購物注意事項</summary><ul><li>奧地利 BILLA 使用 jö Bonus Club 會員制度。</li><li>捷克 BILLA 使用 BILLA klub 會員制度，兩國會員不互通。</li><li>Tesco Clubcard 是另一個獨立會員制度。</li><li>注意促銷是否需要會員、購買指定數量或事先啟用折價券。</li><li>超市通常比觀光區紀念品店便宜。</li><li>優先在布拉格最後幾天集中採買捷克伴手禮，避免一路拖著重行李。</li><li>奧地利多數超市週日公休，車站等特殊門市可能例外。</li><li>商品價格均標示為參考價，不保證各門市庫存及實際售價。</li></ul></details>`;
+const addf=()=>EDIT?`<button type="button" class="fb on" data-e="add" data-kind="shop" style="margin:8px 0">＋ 新增商品</button>`:"";
+function lp(pg){cur=pg;const X=pg=="xmas",F=fs[pg],all=X?XM:SL(),v=all.filter(r=>done[r.k]).length,ty=[...new Set(all.map(r=>r.t))];
+const sl=(f,o,lab)=>`<select data-fs="${f}"><option value="">${lab}</option>${o.map(([a,b])=>`<option value="${ev(a)}" ${F[f]==a?"selected":""}>${b}</option>`).join("")}</select>`;
+return `<div class="dh"><h2>${X?"🎄 聖誕市集必吃與價格指南":"🛒 超市必買與伴手禮"}</h2><small>${X?"已品嘗":"已購買"} ${v}/${all.length}</small><div class="pg"><i style="width:${v/all.length*100}%"></i></div><div class="ctl"><input data-q="1" type="search" placeholder="搜尋中文或原文" value="${ev(F.q)}">${sl("c",[["at",CN.at],["cz",CN.cz]],"全部國家")}${X?sl("city",[...CITY.at,...CITY.cz].map(x=>[x,x]),"全部城市"):""}${sl("t",ty.map(x=>[x,x]),"全部類型")}${sl("s",[["todo","尚未完成"],["done","已完成"]],"全部狀態")}</div></div>${X?tips()+(EDIT?`<button type="button" class="fb on" data-e="add" data-kind="xmas" style="margin:8px 0">＋ 新增品項</button>`:""):note()+addf()}<div id="lst">${lst(pg)}</div>`}
+function go(keep){const h=location.hash.slice(1)||"home",m=/^d(\d+)$/.exec(h);let s;
+if(m&&days[m[1]-1])s=day(m[1]-1);else if(h=="info")s=info();else if(h=="check")s=chk();else if(h=="food")s=food();else if(h=="shop"||h=="xmas")s=lp(h);else if(h=="set")s=setPage();else s=home();
+$("#v").innerHTML=s;const nv=$("#n");
+nv.querySelectorAll("a").forEach(a=>{const on=a.getAttribute("href")=="#"+h;a.classList.toggle("on",on);if(on&&!keep)nv.scrollTo({left:a.offsetLeft-80})});
+const b=$("#th");if(b)b.onclick=()=>{const r=document.documentElement,d=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"light":"dark";r.dataset.theme=d;W("theme",d)}}
+$("#n").innerHTML=`<a href="#home">首頁</a>`+days.map((d,i)=>`<a href="#d${i+1}">${d[0]}<br>${d[1]}</a>`).join("")+`<a href="#info">交通<br>住宿</a><a href="#check">確認<br>清單</a><a href="#food">🍴<br>美食</a><a href="#shop">🛒<br>伴手禮</a><a href="#xmas">🎄<br>市集</a><a href="#set">⚙️<br>設定</a>`;
+addEventListener("hashchange",()=>{go();scrollTo(0,0)});
+$("#v").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(!CAN){e.target.checked=!e.target.checked;toast("請先到設定頁登入編輯者");return}enqueue({k:"priv",id:"k:"+k,patch:{v:e.target.checked?1:0}},1);const y=scrollY;go(true);scrollTo(0,y)});
+$("#v").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;ff=f=="todo"?"todo":"all";W("ff",ff);const y=scrollY;go(true);scrollTo(0,y)});
+const rr=()=>{const y=scrollY;go(true);scrollTo(0,y)};
+const shrink=(f,cb)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const z=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*z;c.height=i.height*z;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};i.src=r.result};r.readAsDataURL(f)};
+$("#v").addEventListener("input",e=>{const t=e.target,d=t.dataset;
+if(d.mi){if(!CAN)return;enqueue({k:"priv",id:"m:"+d.mi,patch:{[d.mf]:t.value}},1)}
+else if(d.q!==undefined&&cur){fs[cur].q=t.value;$("#lst").innerHTML=lst(cur)}});
+$("#v").addEventListener("change",e=>{const t=e.target,d=t.dataset;
+if(d.fs&&cur){fs[cur][d.fs]=t.value;rr()}
+else if(d.ph&&t.files[0])shrink(t.files[0],u=>{try{localStorage.setItem("ph:"+d.ph,u)}catch(x){alert("儲存空間不足，無法存這張照片")}rr()})});
+$("#v").addEventListener("click",e=>{const t=e.target,d=t.dataset;
+if(t.tagName=="IMG"&&d.zoom){const o=document.createElement("div");o.id="lb";o.innerHTML=`<img src="${t.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o)}
+else if(d.add=="open"){adding=true;rr()}
+else if(d.add=="x"){adding=false;rr()}
+else if(d.add=="save"){const n=$("#an").value.trim();if(!n)return;cu.push({id:"u"+Date.now(),c:$("#ac").value,o:n,n:$("#ak").value.trim()});W("cu",JSON.stringify(cu));adding=false;rr()}
+else if(d.del&&confirm("刪除這個自訂商品？")){cu=cu.filter(u=>u.id!=d.del);W("cu",JSON.stringify(cu));rr()}});
+/* ===== V1.1：Supabase 雲端模組（公開瀏覽、編輯者登入、逐項同步、照片、離線佇列） ===== */
+const SB_URL="https://pdhvwhxdxjmennogvfzh.supabase.co",SB_KEY="sb_publishable_SWd1IsPaAa2zgSrhAU6W2g_0EaFu8eh";
+const EDITORS=["9a0e1d6a-3597-468c-85c6-e4f912bc6583","8dd1be9a-6fb8-4bee-8c92-f599f48030d2"];
+const CHK0=["所有未付款或未明訂位","12/18 交通方式","12/19 接駁","餐廳節日營業時間","城堡冬季開放範圍","到機場交通方式","Esim 還沒買","要帶酸軟糖上飛機"];
+const SEED=JSON.parse(JSON.stringify({days,FOOD,SHOP,XM}));
+const FM=SEED.FOOD.map(c=>({id:c.id,flag:c.flag,zh:c.zh,en:c.en}));
+let CHK=[];
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const IDOK=/^[\w:.\-]+$/,rid=()=>Math.random().toString(36).slice(2,7)+Date.now().toString(36);
+let SB=null,SES=null,CAN=false,EDIT=false,CH=null,FL=0,FTM=0,ST="",STM="",LS=+(L("ls")||0),CLOUD_EMPTY=false;
+const STORE=new Map(),PRIV=new Map(),PEND={};let Q=[];try{Q=JSON.parse(L("q")||"[]")}catch(e){}
+/* 種子資料→資料列。day 的 id 沿用舊版勾選鍵（d{日}-{序}），所以舊勾選可直接對應 */
+const splitDay=o=>{const pf=o.t=="H"?["s","n","no","m","tm"]:["s"],pub={},pr={};for(const k in o)(pf.includes(k)?pr:pub)[k]=o[k];if(o.t=="H"){pub.n="住宿";pub.tm="";pub.no="";pub.m=""}return[pub,pr]};
+function seedRows(){const R=[],P=[],add=(id,kind,grp,j,pub)=>R.push({id,kind,grp,sort:(j+1)*10,pub});
+SEED.days.forEach((d,i)=>d[5].forEach((x,j)=>{const id=x[7]||`d${i}-${j}`,[pub,pr]=splitDay({t:x[0],tm:x[1]||"",n:x[2]||"",no:x[3]||"",s:x[4]||"",m:x[5]===0?"-":(x[5]||""),h:x[6]||""});add(id,"day","d"+(i+1),j,pub);P.push({id:"p:"+id,data:pr})}));
+SEED.FOOD.forEach(c=>c.list.forEach((r,j)=>{const{id,...pub}=r;add(`f:${c.id}-${id}`,"food",c.id,j,pub)}));
+SEED.SHOP.forEach((r,j)=>{const{id,k,...pub}=r;add(k,"shop",r.c,j,pub)});
+SEED.XM.forEach((r,j)=>{const{id,k,...pub}=r;add(k,"xmas",r.c,j,pub)});
+CHK0.forEach((t,j)=>add("c"+j,"check","c",j,{text:t}));
+return[R,P]}
+function build(){const act=k=>[...STORE.values()].filter(r=>r.kind==k&&!r.deleted&&IDOK.test(r.id)).sort((a,b)=>a.sort-b.sort||(a.id<b.id?-1:1)),pv=id=>(PRIV.get(id)||{}).data||{};
+days=SEED.days.map((d,i)=>[d[0],d[1],d[2],d[3],d[4],act("day").filter(r=>r.grp=="d"+(i+1)).map(r=>{const q=r.pub||{},v=pv("p:"+r.id),p={...q,s:v.s||""};if(q.t=="H"){if(v.n!=null)Object.assign(p,{n:v.n,no:v.no,m:v.m,tm:v.tm});else p.m="-"}const t=T[p.t]?p.t:"N";return[t,esc(p.tm),esc(p.n),esc(p.no),B[p.s]?p.s:"",p.m=="-"?0:(p.m||null),p.h?esc(p.h):null,r.id,p.n]})]);
+FOOD=FM.map(c=>({...c,list:act("food").filter(r=>r.grp==c.id).map(r=>{const p=r.pub;return{id:r.id,k:r.id,n:esc(p.n),rn:p.n,t:esc(p.t),r:esc(p.r),p:esc(p.p),a:esc(p.a),ra:p.a,no:esc(p.no)}})}));
+SHOP=act("shop").map(r=>{const p=r.pub;return{id:r.id.slice(2),k:r.id,c:CN[p.c]?p.c:"cz",t:esc(p.t),o:esc(p.o),z:esc(p.z),f:esc(p.f),s:esc(p.s),p:esc(p.p),pr:esc(p.pr),n:esc(p.n)}});
+XM=act("xmas").map(r=>{const p=r.pub,al=+p.al;return{id:r.id.slice(2),k:r.id,c:CN[p.c]?p.c:"cz",t:esc(p.t),o:esc(p.o),z:esc(p.z),f:esc(p.f),p:esc(p.p),al:(p.al===""||p.al==null||!AL[al])?undefined:al,pri:p.pri?1:0}});
+CHK=act("check").map(r=>({id:r.id,text:esc(r.pub.text)}));
+done={};meta={};PRIV.forEach((v,id)=>{const x=id.slice(2);if(id.startsWith("k:")){if(v.data.v)done[x]=1}else if(id.startsWith("m:"))meta[x]=v.data})}
+function loadCache(){let a=null;try{a=JSON.parse(L("items")||"null")}catch(e){}
+if(a&&a.length)a.forEach(r=>STORE.set(r.id,r));else seedRows()[0].forEach(r=>STORE.set(r.id,{...r,ver:0,deleted:false}));
+if(CAN)try{JSON.parse(L("priv")||"[]").forEach(r=>PRIV.set(r.id,{data:r.data,ver:r.ver}))}catch(e){}}
+const saveQ=()=>W("q",JSON.stringify(Q));
+function saveCache(){W("items",JSON.stringify([...STORE.values()]));W("priv",CAN?JSON.stringify([...PRIV].map(([id,v])=>({id,data:v.data,ver:v.ver}))):"[]")}
+function applyOp(o){if(o.k=="item"){let r=STORE.get(o.id);if(!r){r={id:o.id,kind:o.kind,grp:o.grp||"",sort:o.sort||0,pub:{},deleted:false,ver:0};STORE.set(o.id,r)}if(o.grp)r.grp=o.grp;if(o.sort!=null)r.sort=o.sort;if(o.patch)r.pub={...r.pub,...o.patch};if(o.del!=null)r.deleted=!!o.del}
+else if(o.k=="priv"){let r=PRIV.get(o.id);if(!r){r={data:{},ver:0};PRIV.set(o.id,r)}r.data={...r.data,...o.patch}}}
+const toast=m=>{let t=$("#tt");if(!t){t=document.createElement("div");t.id="tt";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",4500)};
+const refresh=()=>{const m=$("#md");if(m&&m.style.display=="flex")return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.dataset&&a.dataset.mi)return;rr()};
+function enqueue(o,quiet){if(!CAN||CLOUD_EMPTY){toast("請先登入並完成資料庫初始化");return}applyOp(o);const l=Q[Q.length-1];
+if(l&&!l.busy&&l.k==o.k&&l.id==o.id&&(o.k=="priv"||(o.k=="item"&&o.grp==null&&o.sort==null&&o.del==null&&l.del==null&&!o.rm&&!l.rm)))l.patch={...l.patch,...o.patch};else Q.push(o);
+saveQ();saveCache();build();if(!quiet)refresh();pill();clearTimeout(FTM);FTM=setTimeout(flush,400)}
+/* ---------- 離線照片（IndexedDB） ---------- */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("v11t",1);r.onupgradeneeded=()=>r.result.createObjectStore("ph");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbOp=async(m,k,v)=>{const d=await idb();return new Promise((res,rej)=>{const s=d.transaction("ph",m=="get"?"readonly":"readwrite").objectStore("ph"),q=m=="put"?s.put(v,k):m=="get"?s.get(k):m=="del"?s.delete(k):s.clear();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+const phurl=id=>{const r=STORE.get(id),i=r&&r.pub&&r.pub.img;return PEND[id]||(i&&/^[\w\-./]+$/.test(i)?`${SB_URL}/storage/v1/object/public/photos/${i}`:"")};
+const phThumb=id=>{const u=phurl(id);return u?`<img class="th2" src="${u}" data-zoom="1" alt="">`:`<div class="th2 ph">📷</div>`};
+const compress=b=>new Promise((res,rej)=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{const z=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*z);c.height=Math.round(i.height*z);c.getContext("2d").drawImage(i,0,0,c.width,c.height);let q=.82,d=c.toDataURL("image/jpeg",q);while(d.length>270000&&q>.4){q-=.1;d=c.toDataURL("image/jpeg",q)}URL.revokeObjectURL(u);res(d)};i.onerror=()=>rej(new Error("無法讀取圖片"));i.src=u});
+async function setPhoto(id,du){if(!CAN)throw new Error("請先登入");if(FL)throw new Error("同步中，請稍後再試");await idbOp("put",id,du);PEND[id]=du;Q=Q.filter(q=>!(q.k=="photo"&&q.id==id));enqueue({k:"photo",id,kind:(STORE.get(id)||{}).kind})}
+async function upPhoto(o){const du=await idbOp("get",o.id);if(!du)throw new Error("找不到待上傳照片，請重新選擇");const blob=await(await fetch(du)).blob(),path=`${o.id.replace(/[^\w-]/g,"_")}/${Date.now()}.jpg`;
+const u=await SB.storage.from("photos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});if(u.error)throw u.error;
+const old=((STORE.get(o.id)||{}).pub||{}).img,r=await SB.rpc("save_item",{p_id:o.id,p_kind:o.kind||(STORE.get(o.id)||{}).kind,p_grp:null,p_sort:null,p_patch:{img:path},p_del:null});if(r.error)throw r.error;
+if(old)SB.storage.from("photos").remove([old]);await idbOp("del",o.id);delete PEND[o.id];mergeRow(r.data)}
+/* ---------- 同步 ---------- */
+function mergeRow(r){if(!r||!r.id)return;if((STORE.get(r.id)?.ver||0)>(r.ver||0))return;STORE.set(r.id,r);Q.forEach(q=>{if(q.id==r.id&&!q.busy)applyOp(q)})}
+async function flush(){if(FL||!SB||!CAN||!navigator.onLine)return;FL=1;ST="sync";pill();try{while(Q.length){const o=Q[0];o.busy=1;
+if(o.k=="photo")await upPhoto(o);
+else if(o.k=="item"){const r=await SB.rpc("save_item",{p_id:o.id,p_kind:o.kind,p_grp:o.grp||null,p_sort:o.sort==null?null:o.sort,p_patch:o.patch||{},p_del:o.del==null?null:o.del});if(r.error)throw r.error;if(o.rm)SB.storage.from("photos").remove([o.rm]);mergeRow(r.data)}
+else{const r=await SB.rpc("save_priv",{p_id:o.id,p_patch:o.patch||{}});if(r.error)throw r.error;if(r.data){PRIV.set(r.data.id,{data:r.data.data,ver:r.data.ver});Q.slice(1).filter(q=>q.id===r.data.id).forEach(applyOp)}}
+Q.shift();saveQ()}
+ST="ok";LS=Date.now();W("ls",LS);saveCache();build();refresh()}catch(e){if(Q[0])delete Q[0].busy;ST="err";STM=(e&&e.message)||String(e)}finally{FL=0;pill()}}
+async function fetchAll(){if(!SB)return;const r=await SB.from("trip_items").select("*").limit(3000);if(r.error)throw r.error;
+CLOUD_EMPTY=!r.data.length;if(r.data.length){STORE.clear();r.data.forEach(x=>STORE.set(x.id,x))}
+if(CAN){const p=await SB.from("trip_private").select("*").limit(5000);if(p.error)throw p.error;PRIV.clear();p.data.forEach(x=>PRIV.set(x.id,{data:x.data,ver:x.ver}))}
+Q.forEach(q=>{if(!q.busy)applyOp(q)});LS=Date.now();W("ls",LS);saveCache();build();refresh();pill()}
+function sub(){if(!SB||CH)return;CH=SB.channel("trip").on("postgres_changes",{event:"*",schema:"public",table:"trip_items"},p=>{if(p.new&&p.new.id){mergeRow(p.new);build();refresh()}}).on("postgres_changes",{event:"*",schema:"public",table:"trip_private"},p=>{if(CAN&&p.new&&p.new.id){PRIV.set(p.new.id,{data:p.new.data,ver:p.new.ver});Q.forEach(q=>{if(!q.busy)applyOp(q)});build();refresh()}}).subscribe(s=>{if(s=="SUBSCRIBED")fetchAll().then(flush).catch(e=>{ST="err";STM=e.message;pill()});else if(s=="CHANNEL_ERROR"||s=="TIMED_OUT"||s=="CLOSED")pill()})}
+/* ---------- 編輯 ---------- */
+const maxSort=(kind,grp)=>Math.max(0,...[...STORE.values()].filter(r=>r.kind==kind&&r.grp==grp).map(r=>r.sort));
+const ectl=id=>{if(!EDIT)return"";const r=STORE.get(id),k=r?r.kind:"",b=(e,t)=>`<button type="button" data-e="${e}" data-id="${id}">${t}</button>`;return `<div class="ec">${b("edit","✏️ 修改")}${b("up","↑")}${b("dn","↓")}${b("del","🗑 刪除")}${k=="food"||k=="shop"||k=="xmas"?b("ph","📷 照片"):""}${k=="food"?b("today","➕ 加入行程"):""}</div>`};
+const FLD=()=>({day:[["t","類型","sel",Object.keys(T).map(k=>[k,T[k][1]])],["tm","時間","t"],["n","名稱","t"],["no","說明／地址／價格","a"],["h","營業時間","t"],["m","地圖查詢（留空＝用名稱；-＝不顯示地圖）","t"],["s","狀態（私人，訪客看不到）","sel",[["","無"],...Object.keys(B).map(k=>[k,B[k][0]])]],["grp","日期","sel",SEED.days.map((d,i)=>["d"+(i+1),d[0]+"（"+d[1]+"）"])]],
+food:[["n","餐廳名稱","t"],["t","料理類型（用／分隔）","t"],["r","推薦餐點","a"],["p","預估價格","t"],["a","地址","t"],["no","備註","a"],["grp","城市","sel",FM.map(c=>[c.id,c.flag+" "+c.zh])]],
+shop:[["o","原文名稱","t"],["z","中文名稱","t"],["c","國家","sel",[["cz","捷克"],["at","奧地利"]]],["t","類型","t"],["f","特色與口味","a"],["s","可能販售的超市","t"],["p","一般參考價格","t"],["pr","促銷參考價格","t"],["n","備註","a"]],
+xmas:[["o","原文名稱","t"],["z","中文名稱","t"],["c","國家","sel",[["at","奧地利"],["cz","捷克"]]],["t","分類","t"],["f","食物特色","a"],["p","參考價格","t"],["al","酒精","sel",[["","未標示"],["0","不含酒精"],["1","含酒精"],["2","通常含酒精"],["3","通常不含酒精，仍應確認"]]],["pri","優先推薦","sel",[["","否"],["1","是"]]]],
+check:[["text","項目","t"]]});
+function modal(h){let m=$("#md");if(!m){m=document.createElement("div");m.id="md";document.body.appendChild(m)}m.innerHTML=`<div class="mb">${h}</div>`;m.style.display="flex"}
+const closeM=()=>{const m=$("#md");if(m)m.style.display="none"};
+function rawOf(kind,id){const row=STORE.get(id);if(!row)return{};const v=(PRIV.get("p:"+id)||{}).data||{},o={...row.pub,grp:row.grp};if(kind=="day"){o.s=v.s||"";if(row.pub.t=="H"&&v.n!=null)Object.assign(o,{n:v.n,no:v.no,m:v.m,tm:v.tm})}if(kind=="shop"||kind=="xmas")o.c=row.grp;return o}
+function openForm(kind,id,grp){const o=id?rawOf(kind,id):{grp:grp||"",c:grp||"cz",t:kind=="day"?"S":""};
+modal(`<h3>${id?"修改":"新增"}</h3>`+FLD()[kind].map(([f,l,ty,op])=>{const v=o[f]==null?"":o[f];return `<label class="fl">${l}${ty=="sel"?`<select data-f="${f}">${op.map(([a,b])=>`<option value="${ev(a)}" ${String(v)==String(a)?"selected":""}>${ev(b)}</option>`).join("")}</select>`:ty=="a"?`<textarea data-f="${f}" rows="3">${ev(v)}</textarea>`:`<input data-f="${f}" type="text" value="${ev(v)}">`}</label>`}).join("")+`<div class="mr2"><button type="button" class="fb on" data-e="save" data-kind="${kind}" data-id="${id||""}">儲存</button><button type="button" class="fb" data-e="close">取消</button></div>`)}
+function saveForm(kind,id){const v={};$("#md").querySelectorAll("[data-f]").forEach(e=>{v[e.dataset.f]=e.value.trim()});
+if(!(v.n||v.o||v.text))return toast("請填寫名稱");
+const isNew=!id,orig=isNew?{}:rawOf(kind,id),nid=id||({day:"x",food:`f:${v.grp}-x`,shop:"s:x",xmas:"m:x",check:"cn"}[kind]+rid()),ch=k=>isNew||v[k]!==String(orig[k]==null?"":orig[k]);
+let pub={},pr={},grp=kind=="check"?"c":(kind=="shop"||kind=="xmas")?v.c:v.grp;
+if(kind=="day"){const full=isNew||v.t!=orig.t;
+if(full){if(v.t=="H"){pub={t:"H",h:v.h,n:"住宿",tm:"",no:"",m:""};pr={s:v.s,n:v.n,no:v.no,m:v.m,tm:v.tm}}else{pub={t:v.t,tm:v.tm,n:v.n,no:v.no,h:v.h,m:v.m};pr={s:v.s}}}
+else["tm","n","no","h","m","s"].forEach(k=>{if(ch(k))((k=="s"||(v.t=="H"&&k!="h"))?pr:pub)[k]=v[k]})}
+else Object.keys(v).forEach(k=>{if(k!="grp"&&ch(k))pub[k]=v[k]});
+const gch=isNew||grp!=(STORE.get(id)||{}).grp;
+if(isNew||Object.keys(pub).length||gch)enqueue({k:"item",id:nid,kind,grp:gch?grp:null,sort:gch?maxSort(kind,grp)+10:null,patch:pub},1);
+if(Object.keys(pr).length)enqueue({k:"priv",id:"p:"+nid,patch:pr},1);
+closeM();build();refresh()}
+function move(id,d){const r=STORE.get(id);if(!r)return;const s=[...STORE.values()].filter(x=>x.kind==r.kind&&x.grp==r.grp&&!x.deleted).sort((a,b)=>a.sort-b.sort||(a.id<b.id?-1:1)),i=s.findIndex(x=>x.id==id),o=s[i+d];if(!o)return;
+const a=r.sort,b=o.sort;if(a==b)enqueue({k:"item",id,kind:r.kind,sort:b+d*.5,patch:{}},1);else{enqueue({k:"item",id,kind:r.kind,sort:b,patch:{}},1);enqueue({k:"item",id:o.id,kind:o.kind,sort:a,patch:{}},1)}refresh()}
+function delItem(id){const r=STORE.get(id);if(r&&confirm("確定刪除這個項目？兩台裝置都會移除（資料庫保留刪除標記）。"))enqueue({k:"item",id,kind:r.kind,del:true,patch:{}})}
+function photoDlg(id){const u=phurl(id);modal(`<h3>照片</h3>${u?`<img src="${u}" style="max-width:100%;border-radius:8px" alt="">`:"<p>尚無照片，顯示圖片預留位置。</p>"}<div class="mr2"><label class="fb on">🖼 相簿<input type="file" accept="image/*" hidden data-pf="${id}"></label><label class="fb on">📷 相機<input type="file" accept="image/*" capture="environment" hidden data-pf="${id}"></label></div><div class="mr"><input id="pu" type="text" placeholder="貼上圖片網址 https://…"><button type="button" class="fb on" data-e="purl" data-id="${id}">匯入網址</button></div><div class="mr2">${u?`<button type="button" class="fb" data-e="pdel" data-id="${id}">刪除照片</button>`:""}<button type="button" class="fb" data-e="close">關閉</button></div><small>上傳前自動壓縮（最長邊 800px）。離線選的照片會存在本機，恢復網路後自動上傳。</small>`)}
+function todayDlg(id){modal(`<h3>加入每日行程</h3><label class="fl">日期<select id="td">${SEED.days.map((d,i)=>`<option value="d${i+1}">${d[0]}（${d[1]}）</option>`).join("")}</select></label><label class="fl">時間<input id="tt2" type="text" placeholder="例如 12:30"></label><div class="mr2"><button type="button" class="fb on" data-e="tosave" data-id="${id}">加入</button><button type="button" class="fb" data-e="close">取消</button></div>`)}
+/* ---------- 登入／設定 ---------- */
+const stText=()=>ST=="err"?"同步失敗："+STM:ST=="sync"?"同步中…":!navigator.onLine?"離線"+(Q.length?`（待同步 ${Q.length}）`:""):Q.length?`待同步 ${Q.length}`:LS?"已同步 "+new Date(LS).toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"}):"尚未同步";
+function pill(){let p=$("#sp"),f=$("#fab");if(!p){p=document.createElement("div");p.id="sp";document.body.appendChild(p);f=document.createElement("button");f.id="fab";f.textContent="✏️";f.setAttribute("aria-label","編輯模式");f.onclick=()=>{EDIT=!EDIT;pill();rr()};document.body.appendChild(f)}
+const t=stText();p.textContent=t;p.style.display=(CAN||ST=="err"||!navigator.onLine)?"block":"none";f.style.display=CAN?"block":"none";f.className=EDIT?"on":"";document.body.classList.toggle("ed",CAN);const e=$("#sst");if(e)e.textContent=t}
+function setPage(){const em=SES?esc(SES.email||""):"";return `<h3>⚙️ 設定與同步</h3><div class="cd"><b>同步狀態：</b><span id="sst">${stText()}</span><br><small>最後成功同步：${LS?new Date(LS).toLocaleString("zh-TW"):"尚無"}｜待同步項目：${Q.length}${CLOUD_EMPTY?"<br>⚠️ 雲端尚無資料（尚未執行 setup.sql？），目前顯示內建資料。":""}${SB?"":"<br>⚠️ 雲端程式庫未載入（可能離線），目前顯示本機快取。"}</small><div class="mr2"><button type="button" class="fb on" data-s="sync">立即同步／重試</button><button type="button" class="fb on" data-s="export">匯出 JSON 備份</button></div></div>
+<h3>編輯者登入</h3><div class="cd">${SES?`<p>已登入：${em}${CAN?"（編輯者）":"（非指定編輯者，僅能瀏覽）"}</p><div class="mr2">${CAN?`<button type="button" class="fb on" data-s="edit">${EDIT?"結束編輯模式":"進入編輯模式"}</button>`:""}<button type="button" class="fb on" data-s="out">登出</button></div>`:`<div class="lg2"><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="密碼" autocomplete="current-password"></div><button type="button" class="fb on" data-s="in">登入</button><br><small>訪客不需登入即可瀏覽；只有兩位指定編輯者可修改。</small>`}</div>
+${CAN?`<h3>舊資料遷移</h3><div class="cd"><small>把這支手機舊版網頁保存的勾選、數量、價格、備註、自訂商品與照片匯入雲端。只補上雲端還沒有的資料，不會覆蓋。兩支手機各執行一次。</small><br><button type="button" class="fb on" data-s="mig">匯入本機舊資料</button></div>`:""}
+<h3>說明</h3><div class="cd"><small>離線時可瀏覽上次載入的內容，離線修改會在恢復網路後自動同步；離線關閉網頁後重新開啟不保證成功。深淺色模式只存在本機。</small></div>`}
+async function login(){const em=$("#le").value.trim(),pw=$("#lp").value;if(!SB)return toast("雲端程式庫尚未載入（可能離線）");const r=await SB.auth.signInWithPassword({email:em,password:pw});if(r.error)return toast("登入失敗："+r.error.message);if(!EDITORS.includes(r.data.user.id)){await SB.auth.signOut();return toast("此帳號不是指定的編輯者，無法編輯")}toast("已登入")}
+async function logout(){if(Q.length||FL){toast("尚有未同步資料，請先完成同步再登出");return;}Q=[];saveQ();try{await idbOp("clear")}catch(e){}Object.keys(PEND).forEach(k=>delete PEND[k]);EDIT=false;if(SB)await SB.auth.signOut()}
+function exportJ(){const d={exported:new Date().toISOString(),items:[...STORE.values()],private:CAN?[...PRIV].map(([id,v])=>({id,data:v.data})):"（登入編輯者後才會包含私人資料）",pending:CAN?Q:[],pendingPhotos:CAN?PEND:{}};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}));a.download="trip-backup-"+new Date().toISOString().slice(0,10)+".json";a.click()}
+async function migrate(){if(!CAN)return toast("請先登入編輯者");let n=0;const J=k=>{try{return JSON.parse(LL(k)||"null")}catch(e){return null}},ck=J("ck")||{},mt=J("meta")||{},cus=J("cu")||[];
+cus.forEach(u=>{const id="s:"+u.id;if(IDOK.test(id)&&!STORE.has(id)){enqueue({k:"item",id,kind:"shop",grp:u.c,sort:maxSort("shop",u.c)+10,patch:{c:u.c,t:"自訂",o:u.o,z:"",f:"",s:"",p:"",pr:"",n:u.n||""}},1);n++}});
+Object.keys(ck).forEach(k=>{if(ck[k]&& !PRIV.has("k:"+k)){enqueue({k:"priv",id:"k:"+k,patch:{v:1}},1);n++}});
+Object.keys(mt).forEach(i=>Object.keys(mt[i]||{}).forEach(f=>{if(mt[i][f]!=null&&!Object.prototype.hasOwnProperty.call(meta[i]||{},f)){enqueue({k:"priv",id:"m:"+i,patch:{[f]:mt[i][f]}},1);n++}}));
+for(const key of Object.keys(localStorage))if(key.startsWith("ph:")){const b=key.slice(3),id=["s:"+b,"m:"+b].find(x=>STORE.has(x));if(id&&!STORE.get(id).pub.img&&!PEND[id]){await setPhoto(id,localStorage.getItem(key));n++}}
+build();refresh();toast(`已匯入 ${n} 項（未覆蓋雲端既有資料）`)}
+async function onClick(e){const t=e.target.closest?e.target.closest("[data-e],[data-s]"):null;if(!t)return;const d=t.dataset;
+if(d.s){if(d.s=="in")login();else if(d.s=="out")logout();else if(d.s=="edit"){EDIT=!EDIT;pill();rr()}else if(d.s=="sync"){try{await fetchAll()}catch(x){ST="err";STM=x.message}flush();pill()}else if(d.s=="export")exportJ();else if(d.s=="mig")migrate();return}
+if(!CAN&&d.e!="close")return toast("請先登入編輯者");if(d.e=="edit")openForm(STORE.get(d.id).kind,d.id);else if(d.e=="add")openForm(d.kind,"",d.grp);else if(d.e=="save")saveForm(d.kind,d.id);else if(d.e=="close")closeM();
+else if(d.e=="up")move(d.id,-1);else if(d.e=="dn")move(d.id,1);else if(d.e=="del")delItem(d.id);else if(d.e=="ph")photoDlg(d.id);else if(d.e=="today")todayDlg(d.id);
+else if(d.e=="tosave"){const p=STORE.get(d.id).pub,g=$("#td").value;enqueue({k:"item",id:"x"+rid(),kind:"day",grp:g,sort:maxSort("day",g)+10,patch:{t:"F",tm:$("#tt2").value.trim(),n:p.n,no:(p.a||"")+(p.r?"｜推薦："+p.r:""),h:"",m:p.n+" "+(p.a||"")}});closeM();toast("已加入每日行程")}
+else if(d.e=="pdel"){if(FL)return toast("同步中，請稍後再試");const r=STORE.get(d.id);delete PEND[d.id];try{await idbOp("del",d.id)}catch(x){}Q=Q.filter(q=>!(q.k=="photo"&&q.id==d.id));enqueue({k:"item",id:d.id,kind:r.kind,patch:{img:""},rm:r.pub.img||null});closeM()}
+else if(d.e=="purl"){const u=$("#pu").value.trim();try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 1;await setPhoto(d.id,await compress(b));closeM()}catch(x){toast("此網址無法由網頁直接匯入（CORS 限制或不是圖片）。請先把圖片下載到手機，再用「相簿」上傳。")}}}
+async function onChange(e){const d=e.target.dataset;if(d&&d.pf&&e.target.files[0]){try{await setPhoto(d.pf,await compress(e.target.files[0]));closeM()}catch(x){toast("照片處理失敗："+x.message)}}}
+async function boot(){if(typeof supabase=="undefined"){pill();return}
+SB=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"v11t-auth"}});
+SB.auth.onAuthStateChange((ev,s)=>setTimeout(async()=>{const u=s&&s.user||null,was=CAN;SES=u;CAN=!!u&&EDITORS.includes(u.id);W("can",CAN?"1":"0");
+if(!CAN){EDIT=false;PRIV.clear();W("priv","[]");closeM();build()}
+if(CAN!=was||ev=="SIGNED_IN"){if(CH){SB.removeChannel(CH);CH=null}try{await fetchAll()}catch(x){}sub();flush()}pill();rr()},0));
+try{for(const q of Q)if(q.k=="photo"){const du=await idbOp("get",q.id);if(du)PEND[q.id]=du}}catch(x){}
+try{await fetchAll()}catch(x){ST="err";STM=x.message}sub();flush();pill()}
+loadCache();build();pill();
+addEventListener("online",()=>{pill();if(SB)fetchAll().then(flush).catch(e=>{ST="err";STM=e.message;pill()})});addEventListener("offline",pill);addEventListener("load",boot);
+document.addEventListener("click",onClick);document.addEventListener("change",onChange);
+setInterval(()=>{if(!document.hidden&&SB&&navigator.onLine)flush()},30000);
+
+go();
+</script></body></html>
